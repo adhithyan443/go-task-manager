@@ -1,0 +1,35 @@
+name: GO CI Pipeline
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+      branches: [main]  
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test and Build
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v6
+
+    - name: Setup GO
+      uses: actions/setup-go@v7
+      with:
+        go-version-file: go.mod
+
+    - name: Run unit tests
+      run: go test ./...
+
+    - name: Run Go vet
+      run: go vet ./...
+
+    - name: Build application
+      run: go build ./...
+
