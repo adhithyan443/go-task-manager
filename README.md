@@ -38,3 +38,6 @@ go-task-manager/
 ```bash
 go run ./cmd/api
 ```
+
+CI/CD
+This project uses GitHub Actions to automate testing and building.
